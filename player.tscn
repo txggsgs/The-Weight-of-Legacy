@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ev82ixi04k73"]
+
+[ext_resource type="Script" uid="uid://b3wjlqbv2cs81" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://kxfmrlb8wo3i" path="res://Scenes/protagonist_figure.gd" id="1_v0iea"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_syvem"]
+radius = 45.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1051419559]
+script = ExtResource("1_cvnsp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1072744445]
+shape = SubResource("CircleShape2D_syvem")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=80963068]
+script = ExtResource("1_v0iea")

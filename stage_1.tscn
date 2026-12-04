@@ -1,0 +1,396 @@
+[gd_scene format=3 uid="uid://7k5kwbcon20m"]
+
+[ext_resource type="PackedScene" uid="uid://ev82ixi04k73" path="res://Scenes/player.tscn" id="1_axx50"]
+[ext_resource type="Script" uid="uid://borapqa7qepj1" path="res://Scenes/stage_1.gd" id="1_kg1an"]
+[ext_resource type="Script" uid="uid://bsa8kdwutekdb" path="res://Scripts/combat_manager.gd" id="4_ow18i"]
+[ext_resource type="PackedScene" uid="uid://bfi23gj0n0my6" path="res://Scenes/current_stage.tscn" id="5_adl2h"]
+[ext_resource type="Script" uid="uid://bo4dfrybc3c1v" path="res://Scripts/combat_ui.gd" id="5_ial8x"]
+[ext_resource type="PackedScene" uid="uid://orbltx7skosk" path="res://Scenes/dialogue_system.tscn" id="6_adl2h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cnoqv"]
+bg_color = Color(0.06666667, 0.06666667, 0.08235294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_adl2h"]
+bg_color = Color(0.20392157, 0.20392157, 0.20392157, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7kkk"]
+bg_color = Color(0.72156864, 0.60784316, 0.39215687, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cip3p"]
+bg_color = Color(0.06666667, 0.06666667, 0.08235294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0481"]
+bg_color = Color(0.20392157, 0.20392157, 0.20392157, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cmmji"]
+bg_color = Color(0.8392157, 0.6784314, 0.34509805, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ofxwy"]
+bg_color = Color(0.06666667, 0.06666667, 0.08235294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j221e"]
+bg_color = Color(0.1882353, 0.13725491, 0.09803922, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vy6i2"]
+bg_color = Color(0.1254902, 0.14901961, 0.16862746, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wp4it"]
+bg_color = Color(0.16078432, 0.1254902, 0.1764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfjjj"]
+bg_color = Color(0.06666667, 0.06666667, 0.08235294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Stage1" type="Node2D" unique_id=908316629]
+script = ExtResource("1_kg1an")
+
+[node name="Player" parent="." unique_id=1051419559 instance=ExtResource("1_axx50")]
+position = Vector2(288, 350)
+
+[node name="CombatManager" type="Node" parent="." unique_id=1296608324]
+script = ExtResource("4_ow18i")
+
+[node name="CombatUI" type="CanvasLayer" parent="." unique_id=1968805049]
+script = ExtResource("5_ial8x")
+
+[node name="CenterContainer" type="CenterContainer" parent="CombatUI" unique_id=1685200021]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="CombatUI/CenterContainer" unique_id=472275787]
+layout_mode = 2
+
+[node name="HUDRoot" type="Control" parent="CombatUI" unique_id=1444716511]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopStatusBar" type="HBoxContainer" parent="CombatUI/HUDRoot" unique_id=2026436576]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 152.0
+
+[node name="PlayerCard" type="PanelContainer" parent="CombatUI/HUDRoot/TopStatusBar" unique_id=85736224]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cnoqv")
+
+[node name="PlayerMargins" type="MarginContainer" parent="CombatUI/HUDRoot/TopStatusBar/PlayerCard" unique_id=690096485]
+layout_mode = 2
+
+[node name="PlayerInfo" type="VBoxContainer" parent="CombatUI/HUDRoot/TopStatusBar/PlayerCard/PlayerMargins" unique_id=492180186]
+layout_mode = 2
+
+[node name="PlayerHPLabel" type="Label" parent="CombatUI/HUDRoot/TopStatusBar/PlayerCard/PlayerMargins/PlayerInfo" unique_id=1639971766]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="PlayerHPBar" type="ProgressBar" parent="CombatUI/HUDRoot/TopStatusBar/PlayerCard/PlayerMargins/PlayerInfo" unique_id=1390099039]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_adl2h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_p7kkk")
+
+[node name="PlayerHPBar2" type="ProgressBar" parent="CombatUI/HUDRoot/TopStatusBar/PlayerCard/PlayerMargins/PlayerInfo" unique_id=1586812684]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_adl2h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_p7kkk")
+
+[node name="PlayerMomentumLabel" type="Label" parent="CombatUI/HUDRoot/TopStatusBar/PlayerCard/PlayerMargins/PlayerInfo" unique_id=1549256261]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8392157, 0.6784314, 0.34509805, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="PlayerAttackPreviewLabel" type="Label" parent="CombatUI/HUDRoot/TopStatusBar/PlayerCard/PlayerMargins/PlayerInfo" unique_id=155013607]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.60784316, 0.39215687, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="PlayerActionStatusLabel" type="Label" parent="CombatUI/HUDRoot/TopStatusBar/PlayerCard/PlayerMargins/PlayerInfo" unique_id=1518453050]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="OpponentCard" type="PanelContainer" parent="CombatUI/HUDRoot/TopStatusBar" unique_id=2058784277]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cip3p")
+
+[node name="OpponentMargins" type="MarginContainer" parent="CombatUI/HUDRoot/TopStatusBar/OpponentCard" unique_id=1269226241]
+layout_mode = 2
+
+[node name="OpponentInfo" type="VBoxContainer" parent="CombatUI/HUDRoot/TopStatusBar/OpponentCard/OpponentMargins" unique_id=873081153]
+layout_mode = 2
+
+[node name="EnemyHPLabel" type="Label" parent="CombatUI/HUDRoot/TopStatusBar/OpponentCard/OpponentMargins/OpponentInfo" unique_id=1246708737]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="EnemyHPBar" type="ProgressBar" parent="CombatUI/HUDRoot/TopStatusBar/OpponentCard/OpponentMargins/OpponentInfo" unique_id=1289610276]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_g0481")
+theme_override_styles/fill = SubResource("StyleBoxFlat_cmmji")
+
+[node name="EnemyMomentumLabel" type="Label" parent="CombatUI/HUDRoot/TopStatusBar/OpponentCard/OpponentMargins/OpponentInfo" unique_id=1466780897]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8392157, 0.6784314, 0.34509805, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="EnemyAttackPreviewLabel" type="Label" parent="CombatUI/HUDRoot/TopStatusBar/OpponentCard/OpponentMargins/OpponentInfo" unique_id=1352408883]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.60784316, 0.39215687, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="EnemyActionStatusLabel" type="Label" parent="CombatUI/HUDRoot/TopStatusBar/OpponentCard/OpponentMargins/OpponentInfo" unique_id=2039841524]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="RoundLabel" type="Label" parent="CombatUI/HUDRoot" unique_id=1411700078]
+layout_mode = 0
+offset_top = 160.0
+offset_right = 1152.0
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(0.9607843, 0.9490196, 0.91764706, 1)
+horizontal_alignment = 1
+
+[node name="ActionHintLabel" type="Label" parent="CombatUI/HUDRoot" unique_id=863884982]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 0
+offset_top = 430.0
+offset_right = 1152.0
+offset_bottom = 454.0
+theme_override_colors/font_color = Color(0.9607843, 0.9490196, 0.91764706, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LastExchangePanel" type="PanelContainer" parent="CombatUI/HUDRoot" unique_id=379540722]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 462.0
+offset_right = 876.0
+offset_bottom = 528.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ofxwy")
+
+[node name="LastExchangeMargins" type="MarginContainer" parent="CombatUI/HUDRoot/LastExchangePanel" unique_id=1881752704]
+layout_mode = 2
+
+[node name="LastExchangeLabel" type="Label" parent="CombatUI/HUDRoot/LastExchangePanel/LastExchangeMargins" unique_id=73924418]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+
+[node name="ActionPanel" type="PanelContainer" parent="CombatUI/HUDRoot" unique_id=1706762815]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 540.0
+offset_right = 906.0
+offset_bottom = 626.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ofxwy")
+
+[node name="ActionMargins" type="MarginContainer" parent="CombatUI/HUDRoot/ActionPanel" unique_id=201202727]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ActionButtons" type="HBoxContainer" parent="CombatUI/HUDRoot/ActionPanel/ActionMargins" unique_id=971118789]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="AttackButton" type="Button" parent="CombatUI/HUDRoot/ActionPanel/ActionMargins/ActionButtons" unique_id=1764192603]
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_j221e")
+text = "ATTACK"
+
+[node name="BlockButton" type="Button" parent="CombatUI/HUDRoot/ActionPanel/ActionMargins/ActionButtons" unique_id=111107303]
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vy6i2")
+text = "BLOCK"
+
+[node name="CounterButton" type="Button" parent="CombatUI/HUDRoot/ActionPanel/ActionMargins/ActionButtons" unique_id=1293965066]
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_wp4it")
+text = "COUNTER"
+
+[node name="TutorialOverlay" type="Control" parent="CombatUI/HUDRoot" unique_id=1489406361]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DimBackground" type="ColorRect" parent="CombatUI/HUDRoot/TutorialOverlay" unique_id=397749292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8509804)
+
+[node name="TutorialCenter" type="CenterContainer" parent="CombatUI/HUDRoot/TutorialOverlay" unique_id=988913398]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TutorialPanel" type="PanelContainer" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter" unique_id=997496429]
+custom_minimum_size = Vector2(720, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfjjj")
+
+[node name="TutorialMargins" type="MarginContainer" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter/TutorialPanel" unique_id=344411340]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="TutorialContent" type="VBoxContainer" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter/TutorialPanel/TutorialMargins" unique_id=1722227908]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TutorialStepLabel" type="Label" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter/TutorialPanel/TutorialMargins/TutorialContent" unique_id=1874401588]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.60784316, 0.39215687, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="TutorialTitle" type="Label" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter/TutorialPanel/TutorialMargins/TutorialContent" unique_id=1400482994]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8392157, 0.6784314, 0.34509805, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="TutorialBody" type="Label" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter/TutorialPanel/TutorialMargins/TutorialContent" unique_id=421296459]
+custom_minimum_size = Vector2(650, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 2
+
+[node name="TutorialExampleLabel" type="Label" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter/TutorialPanel/TutorialMargins/TutorialContent" unique_id=393262410]
+custom_minimum_size = Vector2(650, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.60784316, 0.39215687, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+
+[node name="TutorialButtons" type="HBoxContainer" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter/TutorialPanel/TutorialMargins/TutorialContent" unique_id=552286639]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="TutorialSkipButton" type="Button" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter/TutorialPanel/TutorialMargins/TutorialContent/TutorialButtons" unique_id=1688871759]
+layout_mode = 2
+text = "SKIP TUTORIAL"
+
+[node name="TutorialNextButton" type="Button" parent="CombatUI/HUDRoot/TutorialOverlay/TutorialCenter/TutorialPanel/TutorialMargins/TutorialContent/TutorialButtons" unique_id=348614972]
+layout_mode = 2
+text = "CONTINUE"
+
+[node name="StageContainer" type="Node2D" parent="." unique_id=1011817384]
+
+[node name="CurrentStage" parent="StageContainer" unique_id=362283187 instance=ExtResource("5_adl2h")]
+
+[node name="DialogueSystem" parent="." unique_id=2065122977 instance=ExtResource("6_adl2h")]

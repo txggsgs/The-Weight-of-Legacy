@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bfi23gj0n0my6"]
+
+[ext_resource type="Script" uid="uid://db30x0opevioj" path="res://Scenes/northern_gate_background.gd" id="1_1q3ij"]
+[ext_resource type="Script" uid="uid://do732tkprhkns" path="res://Scenes/guard_figure.gd" id="1_7l5hc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syvem"]
+size = Vector2(50, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axx50"]
+size = Vector2(220, 200)
+
+[node name="CurrentStage" type="Node2D" unique_id=362283187]
+
+[node name="Background" type="Node2D" parent="." unique_id=488128155]
+script = ExtResource("1_1q3ij")
+
+[node name="Opponent" type="Node2D" parent="." unique_id=866505284]
+position = Vector2(864, 350)
+script = ExtResource("1_7l5hc")
+
+[node name="StageExit" type="Area2D" parent="." unique_id=1641300231]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StageExit" unique_id=1361715045]
+position = Vector2(1126, 346)
+shape = SubResource("RectangleShape2D_syvem")
+
+[node name="Encounter" type="Area2D" parent="." unique_id=1635071799]
+position = Vector2(620, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Encounter" unique_id=459314850]
+shape = SubResource("RectangleShape2D_axx50")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=197592350]

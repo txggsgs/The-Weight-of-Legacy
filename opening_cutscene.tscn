@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dq65grwhnqott"]
+
+[ext_resource type="PackedScene" uid="uid://orbltx7skosk" path="res://Scenes/dialogue_system.tscn" id="1_8jhow"]
+[ext_resource type="Script" uid="uid://bkrgy0sxk8k4s" path="res://Scenes/opening_cutscene.gd" id="1_b2mnv"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_b2mnv"]
+color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+thickness = 2
+
+[node name="OpeningCutscene" type="Control" unique_id=363476406]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b2mnv")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1398453401]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LocationCenter" type="CenterContainer" parent="." unique_id=941279910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LocationCard" type="VBoxContainer" parent="LocationCenter" unique_id=142127242]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TimeskipLabel" type="Label" parent="LocationCenter/LocationCard" unique_id=377022723]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 36
+text = "SIX MONTHS LATER"
+horizontal_alignment = 1
+
+[node name="LocationSeperator" type="HSeparator" parent="LocationCenter/LocationCard" unique_id=1794791824]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_b2mnv")
+
+[node name="LocationLabel" type="Label" parent="LocationCenter/LocationCard" unique_id=373109848]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8392157, 0.6784314, 0.34509805, 1)
+theme_override_font_sizes/font_size = 40
+text = "THE NORTHERN GATE"
+horizontal_alignment = 1
+
+[node name="DialogueSystem" parent="." unique_id=2065122977 instance=ExtResource("1_8jhow")]

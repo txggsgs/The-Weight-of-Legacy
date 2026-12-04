@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c0hpt0n5qbfl1"]
+
+[ext_resource type="Script" uid="uid://by8knd1ufr3ol" path="res://Scenes/former_partner_figure.gd" id="1_qm6rm"]
+[ext_resource type="Script" uid="uid://cqwwtg1emc0yk" path="res://Scenes/training_grounds_background.gd" id="2_kt8b1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axx50"]
+size = Vector2(220, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syvem"]
+size = Vector2(50, 300)
+
+[node name="CurrentStage" type="Node2D" unique_id=362283187]
+
+[node name="Background" type="Node2D" parent="." unique_id=850124911]
+script = ExtResource("2_kt8b1")
+
+[node name="Opponent" type="Node2D" parent="." unique_id=866505284]
+position = Vector2(864, 350)
+script = ExtResource("1_qm6rm")
+
+[node name="Encounter" type="Area2D" parent="." unique_id=1635071799]
+position = Vector2(620, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Encounter" unique_id=459314850]
+shape = SubResource("RectangleShape2D_axx50")
+
+[node name="StageExit" type="Area2D" parent="." unique_id=1641300231]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StageExit" unique_id=1361715045]
+position = Vector2(1126, 346)
+shape = SubResource("RectangleShape2D_syvem")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=197592350]
+position = Vector2(288, 350)

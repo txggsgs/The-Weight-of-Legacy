@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://orbltx7skosk"]
+
+[ext_resource type="Script" uid="uid://cy8vdkxlnbqlw" path="res://Scenes/dialogue_system.gd" id="1_wsvab"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wsvab"]
+color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+thickness = 2
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_b43ja"]
+color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wsvab"]
+bg_color = Color(0.09019608, 0.09019608, 0.10980392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_tgreg"]
+color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+grow_begin = 0.0
+grow_end = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b43ja"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.09019608, 0.09019608, 0.10980392, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4627451, 0.38039216, 0.24313726, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DialogueSystem" type="CanvasLayer" unique_id=2065122977]
+script = ExtResource("1_wsvab")
+
+[node name="Screen" type="Control" parent="." unique_id=515244216]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlackScreen" type="ColorRect" parent="Screen" unique_id=92670915]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="IntroText" type="Label" parent="Screen" unique_id=2011180376]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="DialoguePanel" type="PanelContainer" parent="Screen" unique_id=392857633]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -425.0
+offset_top = -120.0
+offset_right = 425.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueMargins" type="MarginContainer" parent="Screen/DialoguePanel" unique_id=714415738]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Screen/DialoguePanel/DialogueMargins" unique_id=1786816845]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SpeakerName" type="Label" parent="Screen/DialoguePanel/DialogueMargins/VBoxContainer" unique_id=949313993]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.60784316, 0.39215687, 1)
+text = "PROTAGONIST"
+
+[node name="DialogueSeperator" type="HSeparator" parent="Screen/DialoguePanel/DialogueMargins/VBoxContainer" unique_id=2018850243]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_wsvab")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Screen/DialoguePanel/DialogueMargins/VBoxContainer" unique_id=1822145375]
+layout_mode = 2
+
+[node name="DialogueText" type="Label" parent="Screen/DialoguePanel/DialogueMargins/VBoxContainer/HBoxContainer" unique_id=372912650]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 26
+text = "Dialogue will appear here."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ContinuePrompt" type="Label" parent="Screen/DialoguePanel/DialogueMargins/VBoxContainer/HBoxContainer" unique_id=1908654242]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5372549, 0.5137255, 0.47843137, 1)
+theme_override_font_sizes/font_size = 12
+text = "PRESS TO CONTINUE >>"
+horizontal_alignment = 2
+
+[node name="LocationCenter" type="CenterContainer" parent="Screen" unique_id=1328289825]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LocationCard" type="VBoxContainer" parent="Screen/LocationCenter" unique_id=526947663]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TimeskipLabel" type="Label" parent="Screen/LocationCenter/LocationCard" unique_id=690932571]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="LocationSeperator" type="HSeparator" parent="Screen/LocationCenter/LocationCard" unique_id=52349780]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_b43ja")
+
+[node name="LocationLabel" type="Label" parent="Screen/LocationCenter/LocationCard" unique_id=1889768609]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8392157, 0.6784314, 0.34509805, 1)
+theme_override_font_sizes/font_size = 40
+text = "THE OLD TRAINING GROUNDS"
+horizontal_alignment = 1
+
+[node name="LetterOverlay" type="Control" parent="Screen" unique_id=520138413]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LetterCenter" type="CenterContainer" parent="Screen/LetterOverlay" unique_id=930297657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LetterPanel" type="PanelContainer" parent="Screen/LetterOverlay/LetterCenter" unique_id=253002368]
+custom_minimum_size = Vector2(900, 620)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wsvab")
+
+[node name="LetterMargins" type="MarginContainer" parent="Screen/LetterOverlay/LetterCenter/LetterPanel" unique_id=1386077734]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="LetterContent" type="VBoxContainer" parent="Screen/LetterOverlay/LetterCenter/LetterPanel/LetterMargins" unique_id=1773906257]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="LetterTitle" type="Label" parent="Screen/LetterOverlay/LetterCenter/LetterPanel/LetterMargins/LetterContent" unique_id=541266730]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8392157, 0.6784314, 0.34509805, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="LetterHeader" type="HBoxContainer" parent="Screen/LetterOverlay/LetterCenter/LetterPanel/LetterMargins/LetterContent" unique_id=425032756]
+layout_mode = 2
+
+[node name="FromLabel" type="Label" parent="Screen/LetterOverlay/LetterCenter/LetterPanel/LetterMargins/LetterContent/LetterHeader" unique_id=408567774]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.60784316, 0.39215687, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="ToLabel" type="Label" parent="Screen/LetterOverlay/LetterCenter/LetterPanel/LetterMargins/LetterContent/LetterHeader" unique_id=196907198]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.60784316, 0.39215687, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="LetterSeparator" type="HSeparator" parent="Screen/LetterOverlay/LetterCenter/LetterPanel/LetterMargins/LetterContent" unique_id=1250625975]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_tgreg")
+
+[node name="LetterScroll" type="ScrollContainer" parent="Screen/LetterOverlay/LetterCenter/LetterPanel/LetterMargins/LetterContent" unique_id=667046605]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LetterBody" type="Label" parent="Screen/LetterOverlay/LetterCenter/LetterPanel/LetterMargins/LetterContent/LetterScroll" unique_id=1659575974]
+custom_minimum_size = Vector2(740, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9098039, 0.88235295, 0.8352941, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 2
+
+[node name="LetterPrompt" type="Label" parent="Screen/LetterOverlay/LetterCenter/LetterPanel/LetterMargins/LetterContent" unique_id=718974117]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.60784316, 0.39215687, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="RecoveryCenter" type="CenterContainer" parent="Screen" unique_id=938140060]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RecoveryPanel" type="PanelContainer" parent="Screen/RecoveryCenter" unique_id=1217162366]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_b43ja")
+
+[node name="RecoveryLabel" type="Label" parent="Screen/RecoveryCenter/RecoveryPanel" unique_id=1354759047]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8392157, 0.6784314, 0.34509805, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
